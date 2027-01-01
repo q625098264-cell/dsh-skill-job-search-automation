@@ -56,6 +56,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
   <a href="#s1">1. 两个版本怎么选</a>
   <a href="#s2">2. 安装</a>
   <a href="#s3">3. 首次对话问询建档</a>
+  <a href="#s3a">3.2 岗位实战调研与回答知识库</a>
   <a href="#s3b">3.5 网站清单与操作手册</a>
   <a href="#s4">4. 环境自检与登录</a>
   <a href="#s4b">4.5 开启桌面通知</a>
@@ -115,6 +116,20 @@ cp -r skill/ ~/.dsh/skills/job-search-automation/</code></pre>
 </figure>
 <p>23 项必问清单见 <code>references/00-intake.md</code>，涵盖：硬条件（城市/分类底薪/三不投/类目/黑名单）、画像与战绩、JD 三问偏好、无人值守参数（间隔 15 分钟、工作时段、投递量）、数据采集与授权边界。</p>
 <div class="ok">示例分类门槛：「直播运营岗底薪 15K 起，商品卡运营岗 8K–10K 即可」——按岗位类型分别写入 <code>config.candidate.salary.by_job_type</code>，脚本初筛时自动按对应档位判断，不会误杀商品卡岗。</div>
+</section>
+
+<section id="s3a">
+<h2>3.2 岗位实战调研与回答知识库（先了解，再回答）</h2>
+<p>建档拿到<b>简历与目标岗位</b>后，技能会联网检索四类实战资料：</p>
+<table>
+<tr><th>来源</th><th>找什么</th></tr>
+<tr><td>文档</td><td>平台官方规则/学习中心、行业报告、实操复盘、岗位 SOP 与指标体系</td></tr>
+<tr><td>视频</td><td>B站/抖音/视频号从业者实操讲解、案例拆解</td></tr>
+<tr><td>评论</td><td>知乎/小红书/脉脉评论区的真实踩坑与反驳意见</td></tr>
+<tr><td>提问/问答</td><td>面试官高频问题、KPI 怎么定、真实体验问答</td></tr>
+</table>
+<p>整理成<b>「岗位回答知识库」</b>：业务模型 → 面试官高频问题 → 行业标准打法（带来源） → 真实踩坑反例 → <b>简历可对接点</b> → 空白点与坦诚口径 → 指标口径 → 来源清单与可信度。之后回答专业问题时先查知识库，再按「点破业务模型 → 分链路讲打法并嵌战绩 → 给指标意识 → 收尾承诺」作答，不泛泛而谈、不虚构。</p>
+<div class="note">联网不可用时如实说明「未做外部调研」，不编造资料与数据；简历没有的经历标「可迁移能力」，不硬编。</div>
 </section>
 
 <section id="s3b">
