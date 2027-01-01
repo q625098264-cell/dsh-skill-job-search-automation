@@ -9,6 +9,9 @@ A **DeepSeek Harness (DSH) bundle** that ships the upgraded `job-search-automati
 > - `main`：**DSH 版**（本文件，Cordis 插件包）
 > - `standard-skill`：**常规 Skill 版**（标准 AgentSkill 目录，适用于 Claude / WorkBuddy 等）
 
+> 🔔 **开启桌面通知（首次必做）**：按应用右上角铃铛图标「**开启桌面通知**」提示，前往系统设置开启桌面通知，第一时间获取任务状态提醒——面试临近、需本人扫码/验证码、需本人拍板决策、周复盘报告、到点停止。不开通知容易错过面试或卡在验证页。详见 [图文教程 4.5 节](docs/index.html#s4b)。
+
+
 ## 安装（三种方式，任选）
 
 ### ① npm / 任意 registry（推荐）
