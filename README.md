@@ -5,6 +5,8 @@ A **DeepSeek Harness (DSH) bundle** that ships the upgraded `job-search-automati
 
 装好后新开一个会话，说「帮我找工作」，技能就会出现在可用清单里；首次使用会**一问一答**问全「要开几个网站、每站怎么操作」及你的个人参数，提醒你首次多协助并把站点操作**同步记进策略库/知识库**，之后按手册无人值守自运行；不会写死任何人数据。
 
+**岗位实战调研**：按简历 + 目标岗位联网检索文档/视频/评论/提问，整理成「岗位回答知识库」后再组织专业问题回答，不泛泛而谈、不虚构。
+
 > 本仓库有两个分支：
 > - `main`：**DSH 版**（本文件，Cordis 插件包）
 > - `standard-skill`：**常规 Skill 版**（标准 AgentSkill 目录，适用于 Claude / WorkBuddy 等）
@@ -44,6 +46,7 @@ dsh plugin --profile <profile> install ./dsh-skill-job-search-automation-1.1.0.t
 | `skill/references/05-unattended-runtime.md` | 单轮状态机、15 分钟调度模板、异常止损 |
 | `skill/references/06-runtime-dependencies.md` | 环境自检、Python 包、Chrome CDP、已装 skills、安装引导 |
 | `skill/scripts/` | 脱敏参数化 CDP 脚本：`cdp.py`、`feed_scan.py`、`runtime_check.py`、`telemetry.py`、`config.example.json` |
+| `skill/references/07-domain-research.md` | **按简历+目标岗位联网调研**（文档/视频/评论/提问）与回答知识库 |
 | `docs/index.html` | **HTML 图文使用教程**（配置流程图、单轮状态机图、排障表） |
 
 ## 开启桌面通知（首次必做）
