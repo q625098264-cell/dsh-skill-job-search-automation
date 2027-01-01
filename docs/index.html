@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>求职自动化 Skill 使用教程 · 图文版</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1f2329;--muted:#646a73;--line:#e5e6eb;--blue:#1456f0;--bluebg:#eef3ff;--green:#1a7f37;--greenbg:#eaf7ee;--warn:#b75b00;--warnbg:#fff4e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+header{background:linear-gradient(135deg,#1456f0,#3b82f6);color:#fff;border-radius:16px;padding:34px 36px;margin-bottom:28px}
+header h1{margin:0 0 10px;font-size:28px}
+header p{margin:0;opacity:.92}
+.badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 12px;font-size:12px;margin-right:8px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:28px}
+.toc h3{margin:0 0 10px;font-size:15px}
+.toc a{display:inline-block;margin:4px 14px 4px 0;color:var(--blue);text-decoration:none;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:22px}
+section h2{margin:0 0 14px;font-size:20px;border-left:4px solid var(--blue);padding-left:12px}
+section h3{margin:20px 0 8px;font-size:16px;color:#2b3038}
+p,li{margin:6px 0}
+code{background:#f2f3f5;border-radius:4px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+pre{background:#1e222a;color:#e6edf3;border-radius:8px;padding:14px 18px;overflow:auto;font:13px/1.6 ui-monospace,Consolas,monospace}
+pre code{background:none;color:inherit;padding:0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#f7f8fa;font-weight:600}
+.note{background:var(--bluebg);border-left:4px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.ok{background:var(--greenbg);border-left:4px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+figure{margin:16px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+.step{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.step .b{flex:1}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow .box{background:var(--bluebg);border:1px solid #c9d8ff;color:#17429c;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+.flow .arr{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><span class="badge">v1.1.0</span><span class="badge">通用化 · 脱敏</span><span class="badge">双版本：标准 Skill / DSH 插件</span></div>
+  <h1>求职自动化 Skill · 图文使用教程</h1>
+  <p>从「首次对话问询建档」到「长期无人值守运行」，再到「运行数据采集与周复盘自迭代」</p>
+</header>
+
+<div class="toc">
+  <h3>目录</h3>
+  <a href="#s1">1. 两个版本怎么选</a>
+  <a href="#s2">2. 安装</a>
+  <a href="#s3">3. 首次对话问询建档</a>
+  <a href="#s3b">3.5 网站清单与操作手册</a>
+  <a href="#s4">4. 环境自检与登录</a>
+  <a href="#s4b">4.5 开启桌面通知</a>
+  <a href="#s5">5. 启动无人值守</a>
+  <a href="#s6">6. 单轮运行流程</a>
+  <a href="#s7">7. 运行数据采集</a>
+  <a href="#s8">8. 周复盘与策略迭代</a>
+  <a href="#s9">9. 常见问题与排障</a>
+</div>
+
+<section id="s1">
+<h2>1. 两个版本怎么选</h2>
+<table>
+<tr><th>版本</th><th>所在分支</th><th>适用平台</th><th>入口形态</th></tr>
+<tr><td><b>常规 GitHub Skill 版</b></td><td><code>standard-skill</code></td><td>Claude / WorkBuddy 等支持 AgentSkill 的助手</td><td>根目录 <code>SKILL.md</code> + <code>references/</code> + <code>scripts/</code> + <code>docs/</code></td></tr>
+<tr><td><b>DSH 版（DeepSeek Harness）</b></td><td><code>main</code></td><td>DSH / Cordis 插件体系</td><td><code>index.js</code> 注册 bundled skill provider，正文在 <code>skill/</code></td></tr>
+</table>
+<div class="note">两版内容同源：相同的铁律、问询清单、脚本与采集规范；只有封装壳不同。本教程对两版均适用。</div>
+</section>
+
+<section id="s2">
+<h2>2. 安装</h2>
+<h3>常规 Skill 版</h3>
+<pre><code>git clone -b standard-skill https://github.com/q625098264-cell/dsh-skill-job-search-automation.git
+cp -r dsh-skill-job-search-automation ~/.claude/skills/job-search-automation   # 或对应助手的 skills 目录</code></pre>
+<h3>DSH 版（三种方式任选）</h3>
+<pre><code># ① dsh 插件命令
+dsh plugin --profile &lt;profile&gt; install dsh-skill-job-search-automation
+
+# ② 本地 tarball
+npm pack
+dsh plugin --profile &lt;profile&gt; install ./dsh-skill-job-search-automation-1.1.0.tgz
+
+# ③ 纯文件方式
+cp -r skill/ ~/.dsh/skills/job-search-automation/</code></pre>
+<div class="warn">打包坑：所有 .json 必须 UTF-8 无 BOM；SKILL.md frontmatter 的 description 用双引号包住；package.json 的 exports 要含 <code>"./package.json"</code>。</div>
+</section>
+
+<section id="s3">
+<h2>3. 首次对话问询建档（阶段一）</h2>
+<p>装好后新开会话说「<b>帮我找工作</b>」。技能会进入<b>阶段一：一次只问一个问题、一问一答</b>，绝不猜你的参数、不操作浏览器、不投递。</p>
+<figure>
+<svg viewBox="0 0 860 150" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="20" width="150" height="52" rx="8" fill="#eef3ff" stroke="#1456f0"/>
+  <text x="85" y="51" text-anchor="middle" font-size="14" fill="#17429c">目标城市 / 是否外地</text>
+  <rect x="190" y="20" width="175" height="52" rx="8" fill="#eef3ff" stroke="#1456f0"/>
+  <text x="277" y="51" text-anchor="middle" font-size="14" fill="#17429c">分类底薪门槛 / 三不投</text>
+  <rect x="395" y="20" width="175" height="52" rx="8" fill="#eef3ff" stroke="#1456f0"/>
+  <text x="482" y="51" text-anchor="middle" font-size="14" fill="#17429c">优先类目 / 排除赛道</text>
+  <rect x="600" y="20" width="250" height="52" rx="8" fill="#eef3ff" stroke="#1456f0"/>
+  <text x="725" y="51" text-anchor="middle" font-size="14" fill="#17429c">黑名单 / 工作时段 / 授权边界</text>
+  <path d="M160 46 L188 46 M365 46 L393 46 M570 46 L598 46" stroke="#646a73" stroke-width="2" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#646a73"/></marker></defs>
+  <text x="430" y="115" text-anchor="middle" font-size="14" fill="#1a7f37">全部问全 → 写入 config.json 与 策略库.md → 回读确认 → 才进入阶段二</text>
+</svg>
+<figcaption>图 1 · 首次安装的一问一答配置流程</figcaption>
+</figure>
+<p>23 项必问清单见 <code>references/00-intake.md</code>，涵盖：硬条件（城市/分类底薪/三不投/类目/黑名单）、画像与战绩、JD 三问偏好、无人值守参数（间隔 15 分钟、工作时段、投递量）、数据采集与授权边界。</p>
+<div class="ok">示例分类门槛：「直播运营岗底薪 15K 起，商品卡运营岗 8K–10K 即可」——按岗位类型分别写入 <code>config.candidate.salary.by_job_type</code>，脚本初筛时自动按对应档位判断，不会误杀商品卡岗。</div>
+</section>
+
+<section id="s3b">
+<h2>3.5 首次要问清：开几个网站、每个怎么操作</h2>
+<p>首次使用时，技能会先问你<b>这次要打开几个网站、分别是哪几个</b>（BOSS 直聘 / 猎聘 / 智联 / 51job / 其他），以及<b>每个网站具体怎么操作</b>：登录方式、找岗入口、搜索与筛选、打招呼与发消息、换微信/发简历/面试邀请的卡片位置、踩过的坑与风控注意事项。</p>
+<div class="note"><b>请首次多协助</b>：把你熟悉的网站操作细节告诉技能，它会<b>同步记进策略库和知识库的「站点操作手册」</b>并标注来源日期。之后每一轮无人值守都先读这份手册再操作，不凭猜测点按钮；遇到网站改版或新增网站会停下来回问你补充，避免出错。</div>
+<div class="ok">手册落库后 → 阶段二按手册自运行：查回复→处理卡片→补量投递→采集数据→回写台账，到点即停。</div>
+</section>
+
+<section id="s4">
+<h2>4. 环境自检与登录</h2>
+<p>配置确认后，先跑自检脚本，<b>全绿才进入无人值守</b>：</p>
+<pre><code>pip install websocket-client python-docx requests
+python scripts/runtime_check.py --config config.json</code></pre>
+<table>
+<tr><th>检查项</th><th>通过标准</th><th>不过怎么办</th></tr>
+<tr><td>Python 包</td><td>websocket / docx / requests 可导入</td><td>按提示 pip install</td></tr>
+<tr><td>config.json</td><td>城市、薪资、类目、时段齐全</td><td>回到阶段一补齐</td></tr>
+<tr><td>Chrome + 9222</td><td><code>/json/version</code>=200</td><td>按 06 节 subst + 后台启动 Chrome</td></tr>
+<tr><td>代理劫持</td><td>直连与代理结果一致</td><td>NO_PROXY 加 127.0.0.1；脚本已内置清代理</td></tr>
+<tr><td>登录态</td><td>聊天页会话&gt;0、无扫码提示</td><td>本人扫码登录，技能不代登录</td></tr>
+</table>
+</section>
+
+<section id="s4b">
+<h2>4.5 开启桌面通知（★强烈建议，第一时间掌握运行状态）</h2>
+<p>进入无人值守前，请按应用右上角提示<b>「开启桌面通知」</b>：前往系统设置开启桌面通知，这样任务状态可以<b>第一时间推送提醒</b>，不用一直盯着页面。</p>
+<figure>
+<svg viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="18" width="828" height="134" rx="10" fill="#fff4e5" stroke="#b75b00" stroke-width="1.5"/>
+  <circle cx="66" cy="85" r="26" fill="#b75b00"/>
+  <path d="M56 78 a10 10 0 0 1 20 0 v9 l5 5 v3 h-30 v-3 l5-5 z" fill="#fff"/>
+  <rect x="48" y="98" width="36" height="5" rx="2" fill="#fff"/>
+  <text x="116" y="62" font-size="18" font-weight="700" fill="#8c4600">开启桌面通知</text>
+  <text x="116" y="92" font-size="14" fill="#6b3c05">前往系统设置开启桌面通知，第一时间获取任务状态提醒</text>
+  <text x="116" y="122" font-size="13" fill="#8c4600">面试提醒 · 需本人扫码/验证码 · 需本人拍板决策 · 周复盘报告 · 到点停止</text>
+</svg>
+<figcaption>图 3 · 开启桌面通知，第一时间收到任务状态提醒</figcaption>
+</figure>
+<div class="note">无人值守期间，凡是需要你本人处理的环节（扫码登录、验证码/安全验证、面试临近、是否接受/婉拒、薪资让步、策略变更）都会通过桌面通知提醒你；不开通知容易错过面试或卡在验证页。</div>
+</section>
+
+<section id="s5">
+<h2>5. 启动无人值守（阶段二）</h2>
+<p>创建定时任务（默认 15 分钟一轮，到点即停）：</p>
+<pre><code>FREQ=HOURLY;INTERVAL=1;BYHOUR=8,9,10,11,12,13,14,15,16,17,18,19,20;BYMINUTE=0,15,30,45;BYDAY=MO,TU,WE,TH,FR,SA</code></pre>
+<div class="warn">工作时段结束（如 21:00）后不再触发、不再投递、不再查回复。HR 夜间基本不回消息，继续空刷只浪费 token。</div>
+<p>周复盘任务单独设：<code>FREQ=WEEKLY;BYDAY=SU;BYHOUR=20;BYMINUTE=0</code>。</p>
+</section>
+
+<section id="s6">
+<h2>6. 单轮运行流程</h2>
+<div class="flow">
+<span class="box">时间门禁</span><span class="arr">→</span>
+<span class="box">读策略库+config</span><span class="arr">→</span>
+<span class="box">查待回复</span><span class="arr">→</span>
+<span class="box">处理卡片</span><span class="arr">→</span>
+<span class="box">补量投递</span><span class="arr">→</span>
+<span class="box">回查</span><span class="arr">→</span>
+<span class="box">采集数据/回写台账</span>
+</div>
+<figure>
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="16" width="180" height="46" rx="8" fill="#eaf7ee" stroke="#1a7f37"/>
+  <text x="110" y="44" text-anchor="middle" font-size="13" fill="#12642a">不在时段 → 立即停</text>
+  <rect x="240" y="16" width="180" height="46" rx="8" fill="#eef3ff" stroke="#1456f0"/>
+  <text x="330" y="44" text-anchor="middle" font-size="13" fill="#17429c">有回复 → 针对性回</text>
+  <rect x="460" y="16" width="180" height="46" rx="8" fill="#eef3ff" stroke="#1456f0"/>
+  <text x="550" y="44" text-anchor="middle" font-size="13" fill="#17429c">无回复 → 补量 5–8 家</text>
+  <rect x="680" y="16" width="160" height="46" rx="8" fill="#fff4e5" stroke="#b75b00"/>
+  <text x="760" y="44" text-anchor="middle" font-size="13" fill="#8c4600">风控/验证码 → 停</text>
+  <rect x="240" y="120" width="400" height="60" rx="8" fill="#f7f8fa" stroke="#646a73"/>
+  <text x="440" y="146" text-anchor="middle" font-size="13" fill="#1f2329">每轮结束：采集执行量/效果/健康度 → 追加台账 → 只记事实不改策略</text>
+  <text x="440" y="166" text-anchor="middle" font-size="12" fill="#646a73">发送前必读 .user-info-wrap 核验姓名+公司；正文严禁写微信号/电话</text>
+  <path d="M330 62 L330 120 M550 62 L440 120" stroke="#646a73" stroke-width="2"/>
+</svg>
+<figcaption>图 2 · 单轮无人值守状态机</figcaption>
+</figure>
+<h3>三条关键核验</h3>
+<ol>
+<li><b>身份核验</b>：姓名+公司双条件定位，读 <code>.user-info-wrap</code> 确认，失败宁可跳过。</li>
+<li><b>JD 匹配度核验</b>：先读 JD 判公司类型/经营类目/项目阶段（0-1 还是 1-10，不局限直播间）；看不出就问三问；明显不匹配友好收尾，不硬上。</li>
+<li><b>幂等与送达</b>：重跑前读最后一条我方消息，已发跳过；以「送达/已读」回执核验，不把系统提示误判为自己发出。</li>
+</ol>
+</section>
+
+<section id="s7">
+<h2>7. 运行数据采集（用得如何，全靠它）</h2>
+<p>每轮把执行事实追加到 <code>output/telemetry/rounds.jsonl</code>，可用 <code>scripts/telemetry.py</code> 汇总：</p>
+<pre><code>python scripts/telemetry.py --config config.json --round-file round.json
+python scripts/telemetry.py --config config.json --summary-last-days 7</code></pre>
+<table>
+<tr><th>类别</th><th>采集字段</th></tr>
+<tr><td>执行量</td><td>轮次时间、扫描数/未读数、打招呼家数与渠道来源、回复条数、发简历、换微信、接受面试、误发数</td></tr>
+<tr><td>效果</td><td>回复率、深聊率、简历率、微信率、面试率、排除项分布、薪资情报</td></tr>
+<tr><td>健康度</td><td>误发/重复/定位失败、风控拦截、CDP 断连、时段外空刷、单轮耗时与 token 粗估</td></tr>
+<tr><td>决策</td><td>面试地理台账（日期/时间/区/地址/通勤）、需本人拍板项</td></tr>
+</table>
+<div class="note">没有这些数据就无法判断「流程跑得如何」：回复率低是话术问题还是池子问题、哪类排除最多、是不是在空刷，都能从汇总里一眼看出。</div>
+</section>
+
+<section id="s8">
+<h2>8. 周复盘与策略自迭代</h2>
+<p>每周日 20:00 自动执行：读台账 + 近 7 天日志 + 策略库 → 统计 A/B/C 数据 → 消化「待复盘区」→ 生成周复盘报告 → 更新策略库。</p>
+<div class="warn"><b>策略迭代铁律</b>：日常执行只运行、只记事实，不得自行新增/修改策略；只有周复盘在「同一规律 ≥2–3 条独立事实」或「使用者本人明确指令」时才上升为正式条款，并在迭代历史标注依据。没达标就写「本周无新策略」。</div>
+</section>
+
+<section id="s9">
+<h2>9. 常见问题与排障</h2>
+<table>
+<tr><th>现象</th><th>原因</th><th>正解</th></tr>
+<tr><td>CDP 端口返回 404/502</td><td>本地代理劫持 127.0.0.1</td><td>脚本已内置清代理 + <code>ProxyHandler({})</code>；另把本地地址加入 NO_PROXY</td></tr>
+<tr><td>端口忽然不通</td><td>Chrome 进程退出</td><td>按 06 节重新 subst + 后台启动；启动器结束不代表 Chrome 退出，先查进程</td></tr>
+<tr><td>被弹回登录页</td><td>cookie 失效</td><td>本人扫码恢复，不反复导航、不自动登录</td></tr>
+<tr><td>会话定位点到别人</td><td>虚拟列表只渲染可见项</td><td>先滚动列表容器，真实鼠标点中心，再读 <code>.user-info-wrap</code> 核验</td></tr>
+<tr><td>技能被静默丢弃</td><td>frontmatter 冒号打断 YAML</td><td><code>description</code> 整段用双引号包住</td></tr>
+<tr><td>安装报 Unexpected token '\ufeff'</td><td>JSON 带 BOM</td><td>所有 .json 用 UTF-8 无 BOM 写入</td></tr>
+<tr><td>到点还在刷</td><td>RRULE 未限制 BYHOUR</td><td>按 05 节模板限制 BYHOUR=8..20，并在每轮开头 date 门禁</td></tr>
+</table>
+</section>
+
+<footer>v1.1.0 · 通用化脱敏版 · 不含任何真实候选人数据 / 公司黑名单 / 联系方式</footer>
+</div>
+</body>
+</html>
