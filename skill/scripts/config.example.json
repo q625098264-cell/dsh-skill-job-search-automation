@@ -1,0 +1,207 @@
+{
+  "version": "1.1.0",
+  "candidate": {
+    "display_name": "阿杰",
+    "city": "厦门",
+    "accept_remote": false,
+    "years_experience": 7,
+    "salary": {
+      "mode": "by_job_type",
+      "default_floor_k": 15,
+      "quote": "15K底薪起+提成/分红，操盘分成可谈",
+      "by_job_type": [
+        {
+          "match": [
+            "直播运营",
+            "直播间运营",
+            "抖音直播",
+            "操盘"
+          ],
+          "floor_k": 15
+        },
+        {
+          "match": [
+            "商品卡运营"
+          ],
+          "floor_k": 8,
+          "ideal_k": 10,
+          "exception": true
+        }
+      ],
+      "require_commission": true
+    },
+    "priority_categories": [
+      "服装",
+      "美妆个护",
+      "三农水果",
+      "母婴"
+    ],
+    "achievements": [
+      {
+        "label": "团队搭建",
+        "value": "0-1搭50人直播团队、带20骨干",
+        "verified": true
+      },
+      {
+        "label": "GMV峰值",
+        "value": "6直播间月GMV峰值5164万",
+        "verified": true
+      },
+      {
+        "label": "达人分销",
+        "value": "600+达人分销",
+        "verified": true
+      },
+      {
+        "label": "千川投流",
+        "value": "千川月耗最高800万、单日峰值50万",
+        "verified": true
+      },
+      {
+        "label": "爆款与ROI",
+        "value": "爆款率30%、ROI提升25%",
+        "verified": true
+      }
+    ],
+    "scripts": {
+      "location": "住在贵司附近，通勤30分钟内",
+      "resignation": "公司迁往外地，本人留厦门",
+      "contact_policy": "已通过平台官方方式添加"
+    }
+  },
+  "filters": {
+    "no_base_salary": true,
+    "low_base_salary": true,
+    "no_commission": true,
+    "excluded_tracks": [
+      "以淘宝/天猫/京东/拼多多货架搜索场为主的传统电商运营岗"
+    ],
+    "excluded_nature": [
+      "主播",
+      "礼物打赏",
+      "语音厅",
+      "居家兼职",
+      "无底薪合伙人",
+      "销售",
+      "文员",
+      "客服"
+    ],
+    "blacklist": [],
+    "abandoned": [],
+    "excluded_cities_note": "工作城市非 target city 一律跳过"
+  },
+  "jd_match": {
+    "require_read_jd": true,
+    "ask_three_questions_when_unclear": true,
+    "question_stage_scope": "项目阶段（0-1起盘 / 1-10放大），不局限于直播间，含直播间/商品卡/店铺/渠道/品牌/类目等任何打品载体",
+    "decline_when_mismatch": true
+  },
+  "runtime": {
+    "platform": "boss-zhipin",
+    "cdp_port": 9222,
+    "profile_drive": "R:",
+    "poll_interval_minutes": 15,
+    "workdays": [
+      "MO",
+      "TU",
+      "WE",
+      "TH",
+      "FR",
+      "SA"
+    ],
+    "work_start_hour": 8,
+    "work_end_hour_exclusive": 21,
+    "batch_per_round": [
+      5,
+      8
+    ],
+    "send_interval_seconds": 2.5,
+    "stop_at_end": true,
+    "no_force_fill_when_pool_empty": true
+  },
+  "interview_geo": {
+    "same_area_cluster": true,
+    "buffer_minutes": 50,
+    "cross_district_min_gap_hours": 2
+  },
+  "telemetry": {
+    "delivery_ledger": "output/投递执行台账.docx",
+    "reply_ledger": "output/未读回复执行台账.docx",
+    "daily_log_dir": ".workbuddy/memory",
+    "strategy_file": "策略库.md",
+    "collect_fields": [
+      "ts",
+      "time",
+      "round",
+      "in_window",
+      "login_ok",
+      "cdp_ok",
+      "scan_count",
+      "unread_count",
+      "pending_real_count",
+      "delivered_count",
+      "replied_count",
+      "auto_replied_count",
+      "manual_replied_count",
+      "resume_sent_count",
+      "wechat_exchanged_count",
+      "interview_accepted_count",
+      "mis_send_count",
+      "duplicate_send_count",
+      "locate_fail_count",
+      "reject_reasons",
+      "salary_intel",
+      "cdp_errors",
+      "risk_block_count",
+      "out_of_window_triggers",
+      "round_duration_seconds",
+      "token_estimate",
+      "interview_geo",
+      "pending_decisions"
+    ]
+  },
+  "review": {
+    "schedule": "FREQ=WEEKLY;BYDAY=SU;BYHOUR=20;BYMINUTE=0",
+    "min_facts_for_new_rule": 3
+  },
+  "authorization": {
+    "auto": [
+      "打招呼",
+      "回复常规消息",
+      "发简历卡",
+      "换微信卡",
+      "接受无冲突面试",
+      "采集运行数据"
+    ],
+    "ask_user": [
+      "薪资让步",
+      "接受或婉拒面试",
+      "面试改期",
+      "是否入职",
+      "修改策略条款"
+    ]
+  },
+  "sites": [
+    {
+      "name": "BOSS直聘",
+      "url": "https://www.zhipin.com/web/geek/chat",
+      "role": "主跑",
+      "enabled": true,
+      "login": "本人扫码",
+      "ops": {
+        "jobs": "/web/geek/jobs 先职位页",
+        "search": "顶部搜索框真实输入+点搜索按钮",
+        "recommend": "推荐标签最后看",
+        "cards": "换微信/发简历/面试邀请走官方按钮"
+      },
+      "pitfalls": [
+        "本地代理劫持CDP需绕代理",
+        "虚拟列表只渲染可见项",
+        "发送前核验.user-info-wrap"
+      ]
+    }
+  ],
+  "intake": {
+    "sites_first_run": "首次安装必须问清要开几个网站与每站操作方式，提醒使用者多协助，同步写入策略库与知识库，之后无人值守按手册自运行"
+  }
+}

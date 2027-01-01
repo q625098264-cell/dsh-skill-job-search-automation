@@ -1,6 +1,6 @@
 /**
- * Bundled skill provider for `job-search-automation`.
- * Registers one skill whose body and resources ship inside this package.
+ * Bundled skill provider for `job-search-automation` (v1.1.0).
+ * Registers one skill whose body, references, scripts and docs ship inside this package.
  */
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -13,7 +13,7 @@ const RESOURCE_BASE = {
 }
 const INVOCATION = { modelInvocable: true, userInvocable: true }
 const DESCRIPTION =
-  'Use when helping someone find a job end to end on Chinese recruiting platforms (BOSS直聘 / 猎聘 / 智联招聘 / 51job) — intake and resume rewriting, job sourcing and screening, company due diligence, outreach scripts, chat progression to interview plus WeChat, human-like pacing that avoids anti-bot bans, and the tracking artifacts (candidate profile, sell sheet, case index, ledger, daily report).'
+  'Use when helping someone find a job end to end on Chinese recruiting platforms (BOSS直聘 / 猎聘 / 智联招聘 / 51job) — first-run intake questionnaire to collect personal parameters without hardcoding them, resume rewriting, job sourcing and screening, JD match verification (company type / category / 0-1 vs 1-10 project stage), company due diligence, outreach scripts, chat progression to interview, unattended 15-minute CDP polling that stops at end of work hours, runtime telemetry collection, and weekly strategy self-iteration. Also use when asked to automate or audit a job-search workflow.'
 
 const CANDIDATE = {
   name: 'job-search-automation',
